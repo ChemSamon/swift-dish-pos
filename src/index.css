@@ -2,41 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* POS System Design System - Professional & Touch-Friendly */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core Background & Text */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
 
+    /* Card & Surface Colors */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 215 25% 27%;
 
+    /* Popover & Modal */
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 215 25% 27%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary Brand - Professional Blue */
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 46%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Soft Gray */
+    --secondary: 215 16% 47%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted & Subtle */
+    --muted: 215 27% 92%;
+    --muted-foreground: 215 13% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent - Success Green */
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Borders & Inputs */
+    --border: 215 20% 85%;
+    --input: 215 20% 85%;
+    --ring: 214 84% 56%;
 
-    --radius: 0.5rem;
+    /* POS Specific Colors */
+    --pos-sidebar: 215 25% 15%;
+    --pos-sidebar-foreground: 215 20% 85%;
+    --pos-cart: 0 0% 100%;
+    --pos-total: 142 76% 36%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(214, 84%, 56%), hsl(214, 84%, 46%));
+    --gradient-success: linear-gradient(135deg, hsl(142, 76%, 36%), hsl(142, 76%, 26%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0, 0%, 100%), hsl(215, 27%, 97%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215, 25%, 27%, 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215, 25%, 27%, 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215, 25%, 27%, 0.1);
+    --shadow-card: 0 2px 8px hsl(215, 25%, 27%, 0.08);
+
+    /* Animations */
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -56,33 +89,54 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Dark theme for POS system */
+    --background: 215 25% 15%;
+    --foreground: 215 20% 85%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 215 25% 18%;
+    --card-foreground: 215 20% 85%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 215 25% 18%;
+    --popover-foreground: 215 20% 85%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 46%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 215 16% 35%;
+    --secondary-foreground: 215 20% 85%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 215 25% 22%;
+    --muted-foreground: 215 13% 65%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 215 25% 25%;
+    --input: 215 25% 25%;
+    --ring: 214 84% 56%;
+
+    --pos-sidebar: 215 25% 12%;
+    --pos-sidebar-foreground: 215 20% 85%;
+    --pos-cart: 215 25% 18%;
+    --pos-total: 142 76% 36%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(214, 84%, 56%), hsl(214, 84%, 46%));
+    --gradient-success: linear-gradient(135deg, hsl(142, 76%, 36%), hsl(142, 76%, 26%));
+    --gradient-subtle: linear-gradient(180deg, hsl(215, 25%, 18%), hsl(215, 25%, 20%));
+
+    --shadow-sm: 0 1px 2px 0 hsl(0, 0%, 0%, 0.2);
+    --shadow-md: 0 4px 6px -1px hsl(0, 0%, 0%, 0.3);
+    --shadow-lg: 0 10px 15px -3px hsl(0, 0%, 0%, 0.3);
+    --shadow-card: 0 2px 8px hsl(0, 0%, 0%, 0.2);
+
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -100,6 +154,61 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* POS specific base styles */
+  .pos-card {
+    @apply bg-card border border-border rounded-lg shadow-[var(--shadow-card)] transition-[var(--transition-smooth)];
+  }
+
+  .pos-card:hover {
+    @apply shadow-[var(--shadow-md)] transform scale-[1.02];
+  }
+
+  .pos-button-primary {
+    @apply bg-[var(--gradient-primary)] text-primary-foreground border-0 rounded-lg font-medium shadow-[var(--shadow-sm)] transition-[var(--transition-smooth)];
+  }
+
+  .pos-button-primary:hover {
+    @apply shadow-[var(--shadow-md)] transform translate-y-[-1px];
+  }
+
+  .pos-button-success {
+    @apply bg-[var(--gradient-success)] text-success-foreground border-0 rounded-lg font-medium shadow-[var(--shadow-sm)] transition-[var(--transition-smooth)];
+  }
+
+  .pos-button-success:hover {
+    @apply shadow-[var(--shadow-md)] transform translate-y-[-1px];
+  }
+
+  .pos-input {
+    @apply bg-card border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20 focus:border-primary transition-[var(--transition-smooth)];
+  }
+
+  .pos-sidebar {
+    @apply bg-[hsl(var(--pos-sidebar))] text-[hsl(var(--pos-sidebar-foreground))] border-r border-border;
+  }
+
+  .pos-cart {
+    @apply bg-[hsl(var(--pos-cart))] border-l border-border shadow-[var(--shadow-lg)];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-success {
+    background: var(--gradient-success);
+  }
+
+  .gradient-subtle {
+    background: var(--gradient-subtle);
   }
 }
